@@ -76,7 +76,6 @@ h2{font-size:clamp(62px,9vw,124px);line-height:.86}
 
 .butikk-topp{display:grid;grid-template-columns:auto 1fr auto;gap:10px 40px;align-items:end;margin-bottom:34px}.butikk-topp p{font-size:20px;color:#c9d1fb;max-width:24em;justify-self:end}
 .varer{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.varer a{background:var(--natt2);text-align:center;padding-bottom:16px;font:28px/1 var(--tittel);text-decoration:none;transition:background .15s}.varer a:hover{background:var(--strek)}.varer img{width:100%;height:auto;margin-bottom:20px}
-#spreadshop.open{background:#fff;color:#111;min-height:600px;color-scheme:light}
 
 .koret{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--strek)}
 .koret-tekst{padding:clamp(56px,6vw,84px) clamp(0px,3vw,44px) clamp(56px,6vw,84px) 0}.koret h2{font-size:clamp(58px,7vw,92px)}.koret p{margin-top:22px;max-width:34em;font-size:19px}

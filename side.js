@@ -11,7 +11,6 @@
     t.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ffae3b"/><path d="M25 19l22 13-22 13z" fill="#140b00"/></svg>';
     return t.content.firstChild;
   };
-  const vanlegKlikk = e => !(e.ctrlKey || e.metaKey || e.shiftKey || e.button);
   // Førehandsvisinga på claude.ai sperrar spelarar frå andre nettstader. Der viser me ein merknad i spelaren.
   const kanBygge = !window.FORHANDSVISNING;
 
@@ -204,26 +203,9 @@
   const { butikk = {}, epost } = window.INNSTILLINGAR || {};
   if (butikk.namn) {
     const adresse = `https://${butikk.namn}.${butikk.domene}`;
-    $("#butikktekst").textContent = "Klede, koppar og anna med måkane på. Trykt og sendt av Spreadshirt.";
-    // Butikken opnar seg inne på sida, rett på vara dersom det er ei vare som blir trykt på.
-    const opne = (e, vare) => {
-      if (!kanBygge || !vanlegKlikk(e)) return;
-      e.preventDefault();
-      if (vare) history.replaceState(null, "", "#!/" + vare);
-      $("#varer").remove(); $("#butikkvalg").remove();
-      window.spread_shop_config = { shopName: butikk.namn, locale: "no_NO", prefix: adresse, baseId: "spreadshop" };
-      const boks = $("#spreadshop");
-      boks.classList.add("open");
-      const s = el("script", { src: adresse + "/js/shopclient.nocache.js" });
-      s.onerror = () => boks.replaceChildren(el("a", { href: adresse }, "Opne butikken hos Spreadshirt"));
-      document.body.append(s);
-      $("#butikk").scrollIntoView();
-    };
-    const lenke = (vare, attr, ...barn) => {
-      const a = el("a", { href: adresse + "/" + (vare || ""), target: "_blank", rel: "noopener", ...attr }, ...barn);
-      a.addEventListener("click", e => opne(e, vare));
-      return a;
-    };
+    $("#butikktekst").textContent = "Klede, koppar og anna med måkane på. Butikken opnar seg hos Spreadshirt, som trykkjer og sender varene.";
+    // Lenkjene opnar butikken hos Spreadshirt i ei ny fane. Betalinga verkar ikkje når butikken er bygd inn på sida.
+    const lenke = (vare, attr, ...barn) => el("a", { href: adresse + "/" + vare, target: "_blank", rel: "noopener", ...attr }, ...barn);
     $("#butikkvalg").append(lenke("", { class: "knapp" }, "Opne butikken"));
     $("#varer").append(...(window.VARER || []).map(v => lenke(v.vare, {}, el("img", { src: "bilder/varer/" + v.bilde, alt: "", loading: "lazy", width: 475, height: 475 }), v.tittel)));
   } else $("#butikk").remove();
