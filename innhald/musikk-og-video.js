@@ -18,7 +18,7 @@ window.SINGLER = [
   { tittel: "Nål og blekk", aar: 2025, bilde: "nal-og-blekk.jpg", spotify: "6kvla89KTU2YtlBZsCBXml" },
   { tittel: "Christmas the way I remember", aar: 2024, bilde: "christmas.jpg", spotify: "6fnk8PJclIXv1NEA4xSFGo" },
   { tittel: "Hold fast", aar: 2024, bilde: "hold-fast.jpg", spotify: "06dYLGXMBmqhbPdOvtRE58" },
-  { tittel: "Sing, boys, SING!", aar: 2023, bilde: "sing-boys-sing.jpg", spotify: "3lUOyTh2p451JJaHOVmYex" },
+  { tittel: "Sing, boys, SING!", aar: 2023, info: "EP, 4 låtar", bilde: "sing-boys-sing.jpg", spotify: "3lUOyTh2p451JJaHOVmYex" },
   { tittel: "Keep Hauling", aar: 2020, bilde: "keep-hauling.jpg", spotify: "42xTXaQ2qjtmHsHbZwaRx5" },
   { tittel: "500 mil", aar: 2020, bilde: "500-mil.jpg", spotify: "5CZaYKVVSrPBZNmgm7gjz5" },
   { tittel: "The Three Captains", aar: 2017, bilde: "three-captains.jpg", spotify: "0Lsje1yUiHQf0WtE2GBETe" }

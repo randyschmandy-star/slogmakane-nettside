@@ -6,6 +6,7 @@ Sida er rein HTML og treng ingen installasjon. Ho kan leggjast rett på GitHub P
 |---|---|
 | Konsertar og billettknappar | `innhald/konsertar.js` |
 | Plater, singlar og filmar | `innhald/musikk-og-video.js` |
+| Songlistene i musikkspelaren | `innhald/songar.js` |
 | Varene som blir viste | `innhald/varer.js` |
 | E-post og namnet på butikken | `innhald/innstillingar.js` |
 | Tekst om koret | `index.html` |

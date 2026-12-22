@@ -104,34 +104,89 @@
   }
 
   /* Musikk */
-  const spelar = $("#spelar");
-  let kontroll = null, ventar = null, lasta = false;
-  function lukkMusikk() { kontroll?.pause(); spelar.hidden = true; document.body.classList.remove("spelar-open"); }
-  const spelPlate = p => {
-    settLyd(false);
-    document.querySelectorAll("[data-plate]").forEach(b => b.setAttribute("aria-current", b.dataset.plate === p.spotify));
-    if (lerret.querySelector("iframe") && videoar[0]) visVideo(videoar[0]);
-    spelar.hidden = false; document.body.classList.add("spelar-open");
+  const spelar = $("#spelar"), visKnapp = $("#p-vis"), bak = document.querySelectorAll("body > header, body > main, body > footer");
+  let kontroll = null, ventar = null, lasta = false, lista = [], nr = -1, plateNo = null, sist = 0, byter = false, sisteFokus = null;
+  const songTekst = '<svg class="lyd-ikon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v12M8 3v17M13 10v10M18 6v14"/></svg>';
+
+  // Spelaren er anten stor, med omslag og alle låtane, eller ei smal rad nedst på sida.
+  const vis = stor => {
+    if (stor && !spelar.classList.contains("stor")) sisteFokus = document.activeElement;
+    spelar.hidden = false;
+    spelar.classList.toggle("stor", stor);
+    stor ? spelar.setAttribute("role", "dialog") : spelar.removeAttribute("role");
+    document.body.classList.toggle("spelar-stor", stor);
+    document.body.classList.toggle("spelar-open", !stor);
+    bak.forEach(e => { e.inert = stor; });
+    visKnapp.querySelector("span").textContent = stor ? "Minimer" : "Vis låtane";
+    if (stor) visKnapp.focus({ preventScroll: true }); else sisteFokus?.focus({ preventScroll: true });
+  };
+  function lukkMusikk() {
+    if (spelar.hidden) return;
+    kontroll?.pause();
+    if (spelar.classList.contains("stor")) vis(false);
+    spelar.hidden = true; document.body.classList.remove("spelar-open");
+  }
+  const merkSong = (iGang, del) => $("#songar").querySelectorAll("button").forEach((b, i) => {
+    const no = i === nr;
+    no ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current");
+    b.classList.toggle("spelar-no", no && iGang);
+    b.style.setProperty("--del", no ? del : 0);
+  });
+  const oppdater = ({ data: { isPaused, position, duration } }) => {
+    if (byter) { if (isPaused || position > 2000) return; byter = false; }
+    const ferdig = duration > 0 && (position >= duration - 250 || (isPaused && position < 500 && sist > duration - 2500));
+    sist = position;
+    if (ferdig && nr + 1 < lista.length) { spelSong(nr + 1); return; }
+    merkSong(!isPaused, duration ? position / duration : 0);
+  };
+  const spelSong = i => {
+    nr = i; sist = 0; byter = true;
+    merkSong(false, 0);
     if (!kanBygge) {
-      $("#spotify").replaceChildren(el("div", { class: "merknad" }, el("img", { src: "bilder/omslag/" + p.bilde, alt: "" }), el("p", {}, el("b", {}, p.tittel), "Låtane spelar her når sida ligg på nett. Førehandsvisinga sperrar Spotify.")));
+      $("#spotify").replaceChildren(el("p", { class: "merknad" }, el("b", {}, lista[i][0]), "Låten spelar her på den ekte nettsida. Førehandsvisinga sperrar Spotify."));
       return;
     }
-    const uri = "spotify:album:" + p.spotify;
+    const uri = "spotify:track:" + lista[i][2];
     if (kontroll) { kontroll.loadUri(uri); kontroll.play(); return; }
     ventar = uri;
     if (lasta) return;
     lasta = true;
-    window.onSpotifyIframeApiReady = api => api.createController($("#spotify"), { uri: ventar, width: "100%", height: 80 }, c => {
+    window.onSpotifyIframeApiReady = api => api.createController($("#spotify"), { uri: ventar, width: "100%", height: 80, theme: "dark" }, c => {
       const fyrste = ventar;
       kontroll = c;
       let starta = false;
       c.addListener("ready", () => { if (starta) return; starta = true; if (ventar !== fyrste) c.loadUri(ventar); c.play(); });
+      c.addListener("playback_update", oppdater);
     });
     const s = el("script", { src: "https://open.spotify.com/embed/iframe-api/v1" });
     s.onerror = () => { lasta = false; s.remove(); $("#spotify").textContent = "Fekk ikkje kontakt med Spotify. Prøv ein gong til."; };
     document.body.append(s);
   };
-  spelar.querySelector(":scope > button").addEventListener("click", lukkMusikk);
+  const spelPlate = p => {
+    settLyd(false);
+    if (lerret.querySelector("iframe") && videoar[0]) visVideo(videoar[0]);
+    if (plateNo !== p) {
+      plateNo = p;
+      lista = (window.SONGAR || {})[p.spotify] || [];
+      document.querySelectorAll("[data-plate]").forEach(b => b.setAttribute("aria-current", b.dataset.plate === p.spotify));
+      $("#p-bilde").src = "bilder/omslag/" + p.bilde;
+      $("#p-tittel").textContent = p.tittel;
+      $("#p-info").textContent = [p.aar, p.info].filter(Boolean).join(", ");
+      $("#songar").replaceChildren(...lista.map(([tittel, lengd], i) => {
+        const b = el("button", {}, el("span", { class: "song-nr" }, String(i + 1)), el("span", { class: "song-tittel" }, tittel), el("span", { class: "song-tid" }, lengd));
+        b.querySelector(".song-nr").insertAdjacentHTML("beforeend", songTekst);
+        b.addEventListener("click", () => { if (i === nr && kontroll && !byter) kontroll.togglePlay(); else spelSong(i); });
+        return el("li", {}, b);
+      }));
+      $("#songar").scrollTop = 0;
+      vis(true);
+      if (lista.length) spelSong(0);
+    } else { vis(true); kontroll?.resume?.(); }
+  };
+  visKnapp.addEventListener("click", () => vis(!spelar.classList.contains("stor")));
+  $("#p-lukk").addEventListener("click", lukkMusikk);
+  spelar.addEventListener("click", e => { if (e.target === spelar) vis(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && spelar.classList.contains("stor")) vis(false); });
   const plate = p => {
     const b = el("button", { "data-plate": p.spotify, "aria-label": "Spel " + p.tittel },
       el("span", { class: "om" }, el("img", { src: "bilder/omslag/" + p.bilde, alt: "", loading: "lazy", width: 640, height: 640 }), spelikon()),

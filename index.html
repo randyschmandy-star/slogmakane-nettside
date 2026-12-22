@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#070a1c">
 <link rel="icon" href="bilder/ikon.png">
 <link rel="preload" href="fonter/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css?v=20261222c">
+<link rel="stylesheet" href="stil.css?v=20261222d">
 </head>
 <body>
 <a class="hopp" href="#konsertar">Hopp til innhaldet</a>
@@ -59,9 +59,9 @@
 
 <section class="musikk" id="musikk">
   <h2>Platene</h2>
-  <p>Trykk på eit omslag, så kan du høyre låtane rett her på sida.</p>
+  <p>Trykk på eit omslag, så får du opp alle låtane og kan høyre dei rett her på sida.</p>
   <ul class="album" id="album"></ul>
-  <h3>Singlar</h3>
+  <h3>Singlar og EP</h3>
   <ul class="singler" id="singler"></ul>
   <a class="lenke" href="https://open.spotify.com/artist/3SlQ6S4XM8V1xgH1CBtCqO">Følg Slogmåkane på Spotify</a>
 </section>
@@ -103,13 +103,24 @@
   <p>Spotify, YouTube og Spreadshirt blir lasta fyrst når du trykkjer på dei, og kan då lagre informasjonskapslar.</p>
 </footer>
 
-<aside class="spelar" id="spelar" hidden aria-label="Musikkspelar"><div class="spelar-inni"><div id="spotify"></div></div><button aria-label="Lukk spelaren">Lukk</button></aside>
+<aside class="spelar" id="spelar" hidden aria-label="Musikkspelar">
+  <div class="spelar-boks">
+    <div class="spelar-plate"><img id="p-bilde" alt=""><div><h2 id="p-tittel"></h2><p id="p-info"></p></div></div>
+    <ol class="songar" id="songar"></ol>
+    <div class="spelar-rad">
+      <div class="spelar-inni"><div id="spotify"></div></div>
+      <button id="p-vis" class="p-knapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg><span></span></button>
+      <button id="p-lukk" class="p-knapp" aria-label="Lukk spelaren"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+</aside>
 <dialog id="storbilde"><button aria-label="Lukk biletet">Lukk</button><img alt=""></dialog>
 
-<script src="innhald/innstillingar.js?v=20261222c"></script>
-<script src="innhald/konsertar.js?v=20261222c"></script>
-<script src="innhald/musikk-og-video.js?v=20261222c"></script>
-<script src="innhald/varer.js?v=20261222c"></script>
-<script src="side.js?v=20261222c"></script>
+<script src="innhald/innstillingar.js?v=20261222d"></script>
+<script src="innhald/konsertar.js?v=20261222d"></script>
+<script src="innhald/musikk-og-video.js?v=20261222d"></script>
+<script src="innhald/songar.js?v=20261222d"></script>
+<script src="innhald/varer.js?v=20261222d"></script>
+<script src="side.js?v=20261222d"></script>
 </body>
 </html>
