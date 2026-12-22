@@ -207,7 +207,19 @@
     // Lenkjene opnar butikken hos Spreadshirt i ei ny fane. Betalinga verkar ikkje når butikken er bygd inn på sida.
     const lenke = (vare, attr, ...barn) => el("a", { href: adresse + "/" + vare, target: "_blank", rel: "noopener", ...attr }, ...barn);
     $("#butikkvalg").append(lenke("", { class: "knapp" }, "Opne butikken"));
-    $("#varer").append(...(window.VARER || []).map(v => lenke(v.vare, {}, el("img", { src: "bilder/varer/" + v.bilde, alt: "", loading: "lazy", width: 475, height: 475 }), v.tittel)));
+    const rad = $("#varer");
+    rad.append(...(window.VARER || []).map(v => el("li", {}, lenke(v.vare, {}, el("img", { src: "bilder/varer/" + v.bilde, alt: "", loading: "lazy", width: 420, height: 420 }), v.tittel))));
+    const [att, fram] = document.querySelectorAll(".karusell button");
+    const pilar = () => {
+      att.disabled = rad.scrollLeft < 5;
+      fram.disabled = rad.scrollLeft + rad.clientWidth > rad.scrollWidth - 5;
+    };
+    const bla = retning => rad.scrollBy({ left: retning * rad.clientWidth * 0.9 });
+    att.addEventListener("click", () => bla(-1));
+    fram.addEventListener("click", () => bla(1));
+    rad.addEventListener("scroll", pilar, { passive: true });
+    addEventListener("resize", pilar);
+    pilar();
   } else $("#butikk").remove();
 
   /* Kontakt */

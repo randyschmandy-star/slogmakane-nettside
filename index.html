@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#070a1c">
 <link rel="icon" href="bilder/ikon.png">
 <link rel="preload" href="fonter/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css?v=20261222f">
+<link rel="stylesheet" href="stil.css?v=20261222g">
 </head>
 <body>
 <a class="hopp" href="#konsertar">Hopp til innhaldet</a>
@@ -68,7 +68,11 @@
 
 <section class="butikk rom" id="butikk">
   <div class="butikk-topp"><h2>Slogbutikken</h2><p id="butikktekst"></p><div id="butikkvalg"></div></div>
-  <div class="varer" id="varer"></div>
+  <div class="karusell">
+    <ul class="varer" id="varer" aria-label="Varer i Slogbutikken"></ul>
+    <button class="pil" aria-label="Førre varer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="pil fram" aria-label="Fleire varer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
 </section>
 
 <section class="koret" id="koret">
@@ -115,11 +119,11 @@
 </aside>
 <dialog id="storbilde"><button aria-label="Lukk biletet">Lukk</button><img alt=""></dialog>
 
-<script src="innhald/innstillingar.js?v=20261222f"></script>
-<script src="innhald/konsertar.js?v=20261222f"></script>
-<script src="innhald/musikk-og-video.js?v=20261222f"></script>
-<script src="innhald/songar.js?v=20261222f"></script>
-<script src="innhald/varer.js?v=20261222f"></script>
-<script src="side.js?v=20261222f"></script>
+<script src="innhald/innstillingar.js?v=20261222g"></script>
+<script src="innhald/konsertar.js?v=20261222g"></script>
+<script src="innhald/musikk-og-video.js?v=20261222g"></script>
+<script src="innhald/songar.js?v=20261222g"></script>
+<script src="innhald/varer.js?v=20261222g"></script>
+<script src="side.js?v=20261222g"></script>
 </body>
 </html>
