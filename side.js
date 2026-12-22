@@ -24,6 +24,27 @@
   const rull = () => topp.classList.toggle("fast", scrollY > 60);
   addEventListener("scroll", rull, { passive: true }); rull();
 
+  /* Toppfilm: startar utan lyd, og stoggar når han er rulla ut av biletet */
+  const film = $("#toppfilm"), lyd = $("#lyd");
+  const roleg = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const spelFilm = () => film.play().catch(() => {});
+  const settLyd = paa => {
+    film.muted = !paa;
+    lyd.classList.toggle("er-paa", paa);
+    lyd.querySelector("span").textContent = paa ? "Slå av lyden" : "Slå på lyden";
+  };
+  film.muted = true;
+  lyd.addEventListener("click", () => {
+    const paa = film.muted;
+    if (paa) lukkMusikk();
+    settLyd(paa);
+    if (paa) spelFilm();
+  });
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) film.pause();
+    else if (!roleg || !film.muted) spelFilm();
+  }, { threshold: 0.1 }).observe(film);
+
   /* Konsertar */
   const mnd = ["jan", "feb", "mars", "april", "mai", "juni", "juli", "aug", "sep", "okt", "nov", "des"];
   const mndLang = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
@@ -63,6 +84,7 @@
   const merk = v => document.querySelectorAll("#videoliste button").forEach(b => b.dataset.id === v.youtube ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
   const spelVideo = v => {
     merk(v);
+    settLyd(false);
     lukkMusikk();
     lerret.replaceChildren(kanBygge
       ? el("iframe", { src: `https://www.youtube-nocookie.com/embed/${v.youtube}?autoplay=1&rel=0`, title: v.tittel, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin" })
@@ -85,6 +107,7 @@
   let kontroll = null, ventar = null, lasta = false;
   function lukkMusikk() { kontroll?.pause(); spelar.hidden = true; document.body.classList.remove("spelar-open"); }
   const spelPlate = p => {
+    settLyd(false);
     document.querySelectorAll("[data-plate]").forEach(b => b.setAttribute("aria-current", b.dataset.plate === p.spotify));
     if (lerret.querySelector("iframe") && videoar[0]) visVideo(videoar[0]);
     spelar.hidden = false; document.body.classList.add("spelar-open");

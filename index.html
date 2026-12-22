@@ -25,7 +25,11 @@
 
 <main>
 <section class="hero">
-  <img src="bilder/foto/hero.jpg" width="2048" height="1365" alt="Slogmåkane på scena med luene lyfta i vêret">
+  <video id="toppfilm" muted loop playsinline preload="auto" poster="bilder/foto/film.jpg" aria-label="Slogmåkane på scena framfor eit fullt festivaltelt">
+    <source src="film/topp-mobil.mp4" type="video/mp4" media="(max-width: 700px)">
+    <source src="film/topp.mp4" type="video/mp4">
+  </video>
+  <button class="knapp lyd" id="lyd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9z"/><path class="av" d="M16 9l6 6m0-6l-6 6"/><path class="paa" d="M16 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg><span>Slå på lyden</span></button>
   <h1>Slogmåkane</h1>
 </section>
 <div class="ingress">
