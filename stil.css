@@ -88,7 +88,7 @@ dl{margin-top:36px}dl div{display:grid;grid-template-columns:110px 1fr;align-ite
 
 .kontakt{position:relative;display:grid;align-items:end;min-height:min(42vw,500px);padding:70px clamp(20px,3.4vw,48px) 44px;overflow:hidden}
 .kontakt>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.kontakt:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#070a1cee,#070a1c55)}.kontakt div{position:relative;z-index:1}
-.kontakt p{font-size:21px;margin:18px 0 24px}#epost{font:600 19px "Work Sans",sans-serif;padding:0 24px}
+.kontakt p{font-size:21px;margin:18px 0 24px}#epost .knapp{font:600 19px "Work Sans",sans-serif;padding:0 24px}
 footer{padding:40px var(--kant);display:flex;align-items:center;justify-content:space-between;gap:26px 40px;flex-wrap:wrap}footer nav{display:flex;gap:26px}footer nav a{padding:10px 0}footer p{font-size:15px;color:var(--dus);max-width:34em}
 
 .spelar{position:fixed;z-index:9;left:0;right:0;bottom:0;background:var(--natt2);border-top:2px solid var(--strek)}.spelar[hidden],.spelar:not(.stor) :is(.spelar-plate,.songar){display:none}

@@ -200,7 +200,7 @@
   if (videoar[0]) visVideo(videoar[0]);
 
   /* Butikk */
-  const { butikk = {}, epost } = window.INNSTILLINGAR || {};
+  const { butikk = {}, epost = [] } = window.INNSTILLINGAR || {};
   if (butikk.namn) {
     const adresse = `https://${butikk.namn}.${butikk.domene}`;
     $("#butikktekst").textContent = "Klede, koppar og anna med måkane på. Butikken opnar seg hos Spreadshirt, som trykkjer og sender varene.";
@@ -223,7 +223,7 @@
   } else $("#butikk").remove();
 
   /* Kontakt */
-  if (epost) { $("#epost").href = "mailto:" + epost; $("#epost").textContent = epost; } else $("#epost").remove();
+  $("#epost").append(...epost.map(adr => el("a", { class: "knapp", href: "mailto:" + adr }, adr)));
 
   /* Bilete i stor vising */
   const stor = $("#storbilde");
