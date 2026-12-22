@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="nn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slogmåkane</title>
+<meta name="description" content="Saltsprengte mannebeist frå Karmøy. Sjå konsertar, høyr platene, sjå musikkvideoane og besøk butikken.">
+<meta property="og:title" content="Slogmåkane">
+<meta property="og:description" content="Saltsprengte mannebeist frå Karmøy. Me garanterer for fest og god stemning!">
+<meta property="og:image" content="https://randyschmandy-star.github.io/slogmakane-nettside/bilder/foto/hero.jpg">
+<meta name="theme-color" content="#070a1c">
+<link rel="icon" href="bilder/ikon.png">
+<link rel="preload" href="fonter/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="hopp" href="#konsertar">Hopp til innhaldet</a>
+<header class="topp" id="topp">
+  <a class="logo" href="#topp"><img src="bilder/maaker.png" width="66" height="58" alt="Slogmåkane, til toppen"></a>
+  <button class="menyknapp" aria-expanded="false" aria-controls="meny">Meny</button>
+  <nav id="meny" aria-label="Hovudmeny">
+    <a href="#konsertar">Konsertar</a><a href="#video">Video</a><a href="#musikk">Musikk</a><a href="#butikk">Butikk</a><a href="#koret">Koret</a><a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <img src="bilder/foto/hero.jpg" width="2048" height="1365" alt="Slogmåkane på scena med luene lyfta i vêret">
+  <h1>Slogmåkane</h1>
+</section>
+<div class="ingress">
+  <p>Saltsprengte mannebeist frå Karmøy. Me garanterer for fest og god stemning!</p>
+  <div class="knapper"><a class="knapp" href="#konsertar">Sjå konsertane</a><button class="knapp lys" id="spel-hero">Spel musikk</button></div>
+</div>
+
+<section id="konsertar" aria-labelledby="k-t">
+  <h2 id="k-t" class="skjult">Konsertar</h2>
+  <ul class="konsertar" id="kommande"></ul>
+  <details class="tidlegare" id="tidlegare"><summary>Tidlegare konsertar</summary><div class="aar"></div></details>
+</section>
+
+<section class="bilder" id="bilder" aria-label="Bilete">
+  <button><img loading="lazy" src="bilder/foto/festivalscene.jpg" alt="Koret på ei festivalscene i raudt og gult lys"></button>
+  <button><img loading="lazy" src="bilder/foto/kraakow-hender.jpg" alt="Songar med armen i vêret i Kraków"></button>
+  <button><img loading="lazy" src="bilder/foto/kraakow-mandolin.jpg" alt="Musikar syng og spelar i grønt lys"></button>
+  <button><img loading="lazy" src="bilder/foto/teltet.jpg" alt="Hele koret framfor publikum i eit festivaltelt"></button>
+</section>
+
+<section class="video rom" id="video">
+  <div class="video-topp"><h2>Sjå oss live</h2><p>Trykk på ein film, så spelar han rett her på sida.</p></div>
+  <div class="lerret" id="lerret"></div>
+  <ul id="videoliste"></ul>
+  <a class="lenke" href="https://www.youtube.com/channel/UCmzWzMX0bP6su35nM8ZT_KQ">Alle filmane på YouTube</a>
+</section>
+
+<section class="musikk" id="musikk">
+  <h2>Platene</h2>
+  <p>Trykk på eit omslag, så kan du høyre låtane rett her på sida.</p>
+  <ul class="album" id="album"></ul>
+  <h3>Singlar</h3>
+  <ul class="singler" id="singler"></ul>
+  <a class="lenke" href="https://open.spotify.com/artist/3SlQ6S4XM8V1xgH1CBtCqO">Følg Slogmåkane på Spotify</a>
+</section>
+
+<section class="butikk rom" id="butikk">
+  <div class="butikk-topp"><h2>Slogbutikken</h2><p id="butikktekst"></p><div id="butikkvalg"></div></div>
+  <div class="varer" id="varer"></div>
+  <div id="spreadshop"></div>
+</section>
+
+<section class="koret" id="koret">
+  <div class="koret-tekst">
+    <h2>Tjue måkar frå Karmøy</h2>
+    <p>Det skulle vere eit mellombels innslag under Fiskeridagane i 2004. I staden vart det ein livsstil og ein godt samansveisa kameratgjeng.</p>
+    <p>I dag er Slogmåkane rundt tjue songarar med fullt band. Me spelar sjantyar og keltisk folkemusikk med rock’n’roll i kroppen, heime på Karmøy og på festivalar i utlandet.</p>
+    <dl>
+      <div><dt>2023</dt><dd>Kulturprisen til Karmøy kommune</dd></div>
+      <div><dt>2017</dt><dd>Grand Prix på Shanties i Kraków for andre år på rad</dd></div>
+      <div><dt>2016</dt><dd>Grand Prix på Shanties i Kraków</dd></div>
+      <div><dt>2015</dt><dd>Tredjeplass i Norske Talenter på TV 2</dd></div>
+    </dl>
+  </div>
+  <div class="koret-bilder bilder-klikk">
+    <button><img loading="lazy" src="bilder/foto/skuta.jpg" alt="Koret samla på dekket av ei seglskute"></button>
+    <button><img loading="lazy" src="bilder/foto/portrett-trekkspill.jpg" alt="Trekkspelar med pynta skipparlue"></button>
+    <button><img loading="lazy" src="bilder/foto/portrett-murvegg.jpg" alt="Songar i profil framfor ein murvegg"></button>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <img loading="lazy" src="bilder/foto/publikum.jpg" alt="">
+  <div><h2>Book Slogmåkane</h2><p>Spør om booking, samarbeid eller noko heilt anna.</p><a class="knapp" id="epost"></a></div>
+</section>
+</main>
+
+<footer>
+  <img src="bilder/ordmerke-hvit.png" width="210" height="72" alt="Slogmåkane">
+  <nav aria-label="Sosiale medium"><a href="https://www.facebook.com/slogmakane">Facebook</a><a href="https://www.youtube.com/channel/UCmzWzMX0bP6su35nM8ZT_KQ">YouTube</a><a href="https://open.spotify.com/artist/3SlQ6S4XM8V1xgH1CBtCqO">Spotify</a></nav>
+  <p>Spotify, YouTube og Spreadshirt blir lasta fyrst når du trykkjer på dei, og kan då lagre informasjonskapslar.</p>
+</footer>
+
+<aside class="spelar" id="spelar" hidden aria-label="Musikkspelar"><div class="spelar-inni"><div id="spotify"></div></div><button aria-label="Lukk spelaren">Lukk</button></aside>
+<dialog id="storbilde"><button aria-label="Lukk biletet">Lukk</button><img alt=""></dialog>
+
+<script src="innhald/innstillingar.js"></script>
+<script src="innhald/konsertar.js"></script>
+<script src="innhald/musikk-og-video.js"></script>
+<script src="innhald/varer.js"></script>
+<script src="side.js"></script>
+</body>
+</html>
