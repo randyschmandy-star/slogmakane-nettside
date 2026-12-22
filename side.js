@@ -34,6 +34,7 @@
     lyd.querySelector("span").textContent = paa ? "Slå av lyden" : "Slå på lyden";
   };
   film.muted = true;
+  if (!roleg) spelFilm();
   lyd.addEventListener("click", () => {
     const paa = film.muted;
     if (paa) lukkMusikk();
