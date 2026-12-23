@@ -68,10 +68,9 @@ h2{font-size:clamp(62px,9vw,124px);line-height:.86}
 .musikk{background:linear-gradient(90deg,#17247f,var(--natt));padding:clamp(60px,5.6vw,84px) var(--kant)}.musikk>p{margin-top:16px;font-size:20px}
 .album{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,1.6vw,22px);margin-top:38px}
 .album button,.singler button{display:block;width:100%;text-align:left}.om{position:relative;display:block}.om img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.om svg{position:absolute;right:10px;bottom:10px;width:54px;opacity:.94;transition:transform .15s}button:hover .om svg{transform:scale(1.12)}
-.album b,.singler b{display:block;font:clamp(25px,2.2vw,33px)/1 var(--tittel);margin-top:15px}.album small,.singler small{font-size:16px}
+.om svg{position:absolute;right:8px;bottom:8px;width:36px;opacity:.94;transition:transform .15s}button:hover .om svg{transform:scale(1.12)}
 .musikk h3{font-size:52px;line-height:1;margin:56px 0 18px}
-.singler{display:grid;grid-template-columns:repeat(8,1fr);gap:16px}.singler b{font-size:22px;margin-top:11px}.singler .om svg{width:38px;right:7px;bottom:7px}
+.singler{display:grid;grid-template-columns:repeat(8,1fr);gap:16px}.singler .om svg{opacity:0}.singler button:is(:hover,:focus-visible) .om svg{opacity:.94}
 [aria-current=true] .om{outline:5px solid var(--gul)}
 
 .butikk-topp{display:grid;grid-template-columns:auto 1fr auto;gap:10px 40px;align-items:end;margin-bottom:34px}.butikk-topp p{font-size:20px;color:#c9d1fb;max-width:24em;justify-self:end}

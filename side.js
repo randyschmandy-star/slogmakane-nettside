@@ -188,8 +188,7 @@
   addEventListener("keydown", e => { if (e.key === "Escape" && spelar.classList.contains("stor")) vis(false); });
   const plate = p => {
     const b = el("button", { "data-plate": p.spotify, "aria-label": "Spel " + p.tittel },
-      el("span", { class: "om" }, el("img", { src: "bilder/omslag/" + p.bilde, alt: "", loading: "lazy", width: 640, height: 640 }), spelikon()),
-      el("b", {}, p.tittel), el("small", {}, [p.aar, p.info].filter(Boolean).join(", ")));
+      el("span", { class: "om" }, el("img", { src: "bilder/omslag/" + p.bilde, alt: "", loading: "lazy", width: 640, height: 640 }), spelikon()));
     b.addEventListener("click", () => spelPlate(p));
     return el("li", {}, b);
   };
