@@ -75,6 +75,7 @@ h2{font-size:clamp(62px,9vw,124px);line-height:.86}
 [aria-current=true] .om{outline:5px solid var(--gul)}
 
 .butikk-topp{display:grid;grid-template-columns:auto 1fr auto;gap:10px 40px;align-items:end;margin-bottom:34px}.butikk-topp p{font-size:20px;color:#c9d1fb;max-width:24em;justify-self:end}
+.karusell+.karusell{margin-top:var(--luft)}
 .karusell{position:relative;--n:5;--luft:14px;--rute:calc((100% - (var(--n) - 1)*var(--luft))/var(--n))}
 .varer{display:grid;grid-auto-flow:column;grid-auto-columns:var(--rute);gap:var(--luft);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none}.varer::-webkit-scrollbar{display:none}.varer li{scroll-snap-align:start}
 .varer a{display:block;height:100%;background:var(--natt2);text-align:center;padding-bottom:16px;font:28px/1 var(--tittel);text-decoration:none;transition:background .15s}.varer a:hover{background:var(--strek)}.varer a:focus-visible{outline-offset:-3px}.varer img{width:100%;height:auto;margin-bottom:20px}
