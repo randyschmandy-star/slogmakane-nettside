@@ -23,6 +23,16 @@
   const rull = () => topp.classList.toggle("fast", scrollY > 60);
   addEventListener("scroll", rull, { passive: true }); rull();
 
+  /* Tittelen: nokre nettlesarar (til dømes i Messenger) forstørrar all tekst etter skriftvalet på telefonen.
+     Då krympar me tittelen og knappane øvst, så dei får plass. */
+  const rot = document.documentElement, tittel = $(".hero h1");
+  const passTittel = () => {
+    rot.style.removeProperty("--krymp");
+    const plass = rot.clientWidth - 2 * tittel.offsetLeft, breidd = tittel.getBoundingClientRect().width;
+    if (breidd > plass) rot.style.setProperty("--krymp", (plass / breidd).toFixed(4));
+  };
+  passTittel(); addEventListener("resize", passTittel); addEventListener("load", passTittel); document.fonts?.ready.then(passTittel);
+
   /* Toppfilm: startar utan lyd, og stoggar når han er rulla ut av biletet */
   const film = $("#toppfilm"), lyd = $("#lyd");
   const roleg = matchMedia("(prefers-reduced-motion: reduce)").matches;
