@@ -98,7 +98,7 @@
   };
   for (const v of videoar) {
     const b = el("button", { "data-id": v.youtube }, el("span", { class: "rute" }, bilete(v), spelikon()), v.tittel);
-    b.addEventListener("click", () => { spelVideo(v); lerret.scrollIntoView({ block: "center" }); });
+    b.addEventListener("click", () => { spelVideo(v); lerret.scrollIntoView({ block: "center" }); lerret.firstElementChild.focus({ preventScroll: true }); });
     $("#videoliste").append(el("li", {}, b));
   }
 

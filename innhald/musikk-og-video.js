@@ -24,22 +24,11 @@ window.SINGLER = [
   { tittel: "The Three Captains", aar: 2017, bilde: "three-captains.jpg", spotify: "0Lsje1yUiHQf0WtE2GBETe" }
 ];
 
-// Den fyrste filmen er den store. Alle filmane får ei lita rute under spelaren.
+// Den fyrste filmen er den store. Dei andre får kvar si rute under, i rekkjefølgja dei står her.
 window.VIDEOAR = [
   { tittel: "The Three Captains", youtube: "1SOz-a4S3Bg" },
-  { tittel: "Wellerman", youtube: "AQ7yLie7API" },
-  { tittel: "Pay me my money down", youtube: "_opYb80tajE" },
-  { tittel: "Galway Girl", youtube: "mJ9Ko0c37lM" },
   { tittel: "500 mil", youtube: "VOY_o-pPrlI" },
-  { tittel: "Whip Jamboree", youtube: "6LizgFnUs8c" },
-  { tittel: "Sing, boys, SING!", youtube: "9c3Z6FTc_Ik" },
-  { tittel: "Keep Hauling", youtube: "eu11sxZNXgE" },
-  { tittel: "Billy O’Shea", youtube: "5tdGz-xFk1A" },
-  { tittel: "Step it out Mary", youtube: "zGkK0bsDHng" },
-  { tittel: "Jolly roving tar", youtube: "-er5ckUuO44" },
-  { tittel: "Red is the Rose", youtube: "rZVyktGCV7Q" },
-  { tittel: "The parting glass", youtube: "JFZWfciK2hc" },
   { tittel: "Christmas the way I remember", youtube: "9hWY_YuuR7w" },
-  { tittel: "Slogmåkane syng drikkeviser", youtube: "eaidiW-VaQ4" },
-  { tittel: "(Almost) live in Kraków", youtube: "QgVBU0z2_h4" }
+  { tittel: "Keep Hauling", youtube: "eu11sxZNXgE" },
+  { tittel: "Wellerman", youtube: "AQ7yLie7API" }
 ];
