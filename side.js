@@ -186,15 +186,16 @@
   $("#p-lukk").addEventListener("click", lukkMusikk);
   spelar.addEventListener("click", e => { if (e.target === spelar) vis(false); });
   addEventListener("keydown", e => { if (e.key === "Escape" && spelar.classList.contains("stor")) vis(false); });
-  const plate = p => {
-    const b = el("button", { "data-plate": p.spotify, "aria-label": "Spel " + p.tittel },
-      el("span", { class: "om" }, el("img", { src: "bilder/omslag/" + p.bilde, alt: "", loading: "lazy", width: 640, height: 640 }), spelikon()));
+  const plate = (p, medTittel) => {
+    const b = el("button", { "data-plate": p.spotify, "aria-label": `Spel ${p.tittel}, ${p.aar}` },
+      el("span", { class: "om" }, el("img", { src: "bilder/omslag/" + p.bilde, alt: "", loading: "lazy", width: 640, height: 640 }), spelikon()),
+      medTittel ? el("b", {}, p.tittel) : "", el("small", {}, String(p.aar)));
     b.addEventListener("click", () => spelPlate(p));
     return el("li", {}, b);
   };
   const album = window.ALBUM || [];
-  $("#album").append(...album.map(plate));
-  $("#singler").append(...(window.SINGLER || []).map(plate));
+  $("#album").append(...album.map(p => plate(p, true)));
+  $("#singler").append(...(window.SINGLER || []).map(p => plate(p, false)));
   $("#spel-hero").addEventListener("click", () => { if (album[0]) spelPlate(album[0]); });
   if (videoar[0]) visVideo(videoar[0]);
 

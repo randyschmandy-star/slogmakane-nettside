@@ -69,6 +69,7 @@ h2{font-size:clamp(62px,9vw,124px);line-height:.86}
 .album{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,1.6vw,22px);margin-top:38px}
 .album button,.singler button{display:block;width:100%;text-align:left}.om{position:relative;display:block}.om img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .om svg{position:absolute;right:8px;bottom:8px;width:36px;opacity:.94;transition:transform .15s}button:hover .om svg{transform:scale(1.12)}
+.album b{display:block;font:clamp(25px,2.2vw,33px)/1 var(--tittel);margin-top:15px}.album small,.singler small{display:block;font-size:16px;margin-top:4px}.singler small{margin-top:8px}
 .musikk h3{font-size:52px;line-height:1;margin:56px 0 18px}
 .singler{display:grid;grid-template-columns:repeat(8,1fr);gap:16px}.singler .om svg{opacity:0}.singler button:is(:hover,:focus-visible) .om svg{opacity:.94}
 [aria-current=true] .om{outline:5px solid var(--gul)}
